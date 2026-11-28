@@ -86,8 +86,8 @@ total. Jelaskan selisihnya.
 
 Tanya: omzet bulan ini, omzet Januari s.d. bulan lalu, omzet setahun tahun lalu (untuk orang pribadi/PT
 perorangan: **gabungan** omzet pemilik + semua PT perorangan miliknya, dan suami-istri kalau pisah harta/NPWP;
-isi totalnya ke `--omzet-tahun-lalu`), apakah omzet gabungan **pernah** melewati Rp4,8 M di tahun mana pun
-(`--pernah-lewat-batas`), jenis WP
+isi totalnya ke `--omzet-tahun-lalu`), apakah omzet gabungan **pernah** melewati Rp4,8 M di tahun pajak **sebelumnya** (`--pernah-lewat-batas`;
+jangan dipakai kalau batasnya baru terlewati tahun ini: sisa tahun ini tetap 0,5%, mulai tahun depan tarif umum), jenis WP
 (`orang_pribadi`, `cv`, `firma`, `koperasi`, `bumdes`, `pt_perorangan` (PT 1 orang), `pt`), tahun mulai terdaftar, tahun pajak,
 dan **apakah omzetnya dari jasa pekerjaan bebas** (dokter, konsultan, pengacara, kreator konten/influencer, agen, dll.;
 tambahkan `--pekerjaan-bebas`). Aturan PP 20/2026 (berlaku 22 April 2026):
