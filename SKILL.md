@@ -65,11 +65,10 @@ python calc.py pph21-harian --bruto-harian 600000 [--tanpa-npwp]
 
 ### PPh 21 bukan pegawai (freelancer, tenaga ahli)
 
-Tanya: bruto pembayaran, punya NPWP atau tidak, dan apakah ini pembayaran rutin ke orang yang sama
-(kalau ya, berapa DPP kumulatif sebelumnya tahun ini).
+Tanya: bruto pembayaran dan punya NPWP/NIK terpadan atau tidak. Dihitung per pembayaran.
 
 ```bash
-python calc.py pph21-bukan-pegawai --bruto 10000000 [--dpp-sebelumnya 0]
+python calc.py pph21-bukan-pegawai --bruto 10000000 [--tanpa-npwp]
 ```
 
 ### PPN

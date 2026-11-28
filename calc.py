@@ -173,22 +173,20 @@ def pph21_harian(bruto_harian, punya_npwp=True):
     }
 
 
-def pph21_bukan_pegawai(bruto, dpp_sebelumnya=0, punya_npwp=True):
+def pph21_bukan_pegawai(bruto, punya_npwp=True):
     bp = PPH21["bukan_pegawai"]
     dpp = bruto * bp["dpp_persen"]
-    total, layers = pasal17(dpp_sebelumnya + dpp)
-    before, _ = pasal17(dpp_sebelumnya)
-    tax, notes = no_npwp(total - before, punya_npwp)
+    tax, layers = pasal17(dpp)
+    tax, notes = no_npwp(tax, punya_npwp)
     return {
         "jenis": "PPh 21 bukan pegawai (freelancer, tenaga ahli, konsultan orang pribadi)",
-        "input": {"bruto": bruto, "dpp_kumulatif_sebelumnya": dpp_sebelumnya, "punya_npwp": punya_npwp},
+        "input": {"bruto": bruto, "punya_npwp": punya_npwp},
         "rincian": {"dpp": math.floor(dpp), "dpp_persen": pct(bp["dpp_persen"]), "lapisan_pasal17": layers},
         "pph21_terutang": tax,
         "dasar_hukum": bp["dasar_hukum"],
         "catatan": notes + [
-            "DPP = 50% x bruto, lalu dikali tarif Pasal 17.",
-            "Untuk pembayaran berkesinambungan ke orang yang sama, isi --dpp-sebelumnya dengan DPP kumulatif "
-            "tahun ini. Perlakuan kumulatif ini masih ditandai CEK di rates/pph21.json; konfirmasi ke aturan.",
+            "DPP = 50% x bruto per pembayaran, lalu dikali tarif Pasal 17 (tidak dikumulatifkan).",
+            bp["status"],
         ],
     }
 
@@ -336,7 +334,6 @@ def main(argv=None):
     npwp(p)
     p = add("pph21-bukan-pegawai", "PPh 21 bukan pegawai / freelancer")
     p.add_argument("--bruto", type=float, required=True)
-    p.add_argument("--dpp-sebelumnya", type=float, default=0)
     npwp(p)
     p = add("ppn", "PPN")
     p.add_argument("--harga", type=float, required=True)
@@ -365,7 +362,7 @@ def main(argv=None):
     elif a.cmd == "pph21-harian":
         res = pph21_harian(a.bruto_harian, n)
     elif a.cmd == "pph21-bukan-pegawai":
-        res = pph21_bukan_pegawai(a.bruto, a.dpp_sebelumnya, n)
+        res = pph21_bukan_pegawai(a.bruto, n)
     elif a.cmd == "ppn":
         res = ppn(a.harga, a.termasuk_ppn, a.mewah)
     elif a.cmd == "umkm":

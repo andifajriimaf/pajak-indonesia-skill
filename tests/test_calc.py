@@ -58,9 +58,8 @@ class PPh21(unittest.TestCase):
 
     def test_non_employee(self):
         self.assertEqual(calc.pph21_bukan_pegawai(10_000_000)["pph21_terutang"], 250_000)
-        # 50 jt DPP sudah terpakai: 10 jt di lapisan 5%, 2,5 jt di lapisan 15%
-        r = calc.pph21_bukan_pegawai(25_000_000, dpp_sebelumnya=50_000_000)
-        self.assertEqual(r["pph21_terutang"], 500_000 + 375_000)
+        # DPP 150 jt: 60 jt x 5% + 90 jt x 15%, tanpa kumulatif pembayaran sebelumnya
+        self.assertEqual(calc.pph21_bukan_pegawai(300_000_000)["pph21_terutang"], 3_000_000 + 13_500_000)
 
 
 class PPN(unittest.TestCase):

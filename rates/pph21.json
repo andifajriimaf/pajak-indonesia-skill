@@ -43,7 +43,7 @@
   "bukan_pegawai": {
     "dasar_hukum": "PMK 168/2023",
     "dpp_persen": 0.5,
-    "status": "CEK: perlakuan kumulatif untuk penghasilan berkesinambungan"
+    "status": "CEK: PMK 168/2023 menghitung per pembayaran tanpa kumulatif; pastikan ke teks resmi."
   },
   "tanpa_npwp": {
     "dasar_hukum": "UU PPh Pasal 21 ayat (5a)",
