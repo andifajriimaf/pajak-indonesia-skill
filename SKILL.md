@@ -103,7 +103,8 @@ Jangan pakai `pph23` untuk:
 - dividen ke orang pribadi dalam negeri (PPh final 10% Pasal 4 ayat 2, atau dikecualikan kalau
   diinvestasikan kembali) dan dividen antarbadan dalam negeri (umumnya dikecualikan);
 - hadiah/penghargaan ke orang pribadi (PPh 21, atau PPh final 25% untuk hadiah undian);
-- penerima luar negeri (PPh 26).
+- penerima luar negeri tanpa bentuk usaha tetap (BUT) di Indonesia (PPh 26). BUT di Indonesia
+  tetap dipotong PPh 23.
 
 ```bash
 python calc.py pph23 --bruto 5000000 --jenis jasa [--tanpa-npwp]
