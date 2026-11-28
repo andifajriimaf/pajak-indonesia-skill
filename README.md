@@ -13,7 +13,7 @@ SME final tax 0.5%, and PPh 23. Deterministic Python, no dependencies, no networ
 - **PPN** 12% dengan DPP nilai lain 11/12 (efektif 11%) atau 12% penuh untuk barang mewah; harga
   sudah/belum termasuk PPN.
 - **PPh final UMKM 0,5%**: omzet Rp500 juta pertama orang pribadi tidak kena pajak, batas Rp4,8 M,
-  dan peringatan jangka waktu.
+  aturan PP 20/2026 (orang pribadi tanpa batas waktu, CV/PT hanya transisi, jasa pekerjaan bebas dikecualikan).
 - **PPh 23**: jasa/sewa 2%, dividen/bunga/royalti/hadiah 15%, 2x tanpa NPWP.
 - Tiap hasil disertai rincian, dasar hukum, dan catatan.
 
@@ -54,8 +54,8 @@ Contoh lengkap (pertanyaan, perintah, dan hasil) ada di [examples/README.md](exa
 ## Sumber tarif
 
 PP 58/2023 dan PMK 168/2023 (TER PPh 21), UU 7/2021 HPP (Pasal 17, PPN), PMK 131/2024 (DPP 11/12),
-PP 55/2022 (UMKM), PMK 101/2016 (PTKP), UU PPh Pasal 23. Terakhir dicek 28 November 2026. Item
-bertanda `CEK` di `rates/` perlu dicocokkan ulang ke peraturan resmi.
+PP 55/2022 jo. PP 20/2026 (UMKM), PMK 101/2016 (PTKP), UU PPh Pasal 23. Terakhir dicek 28 November 2026.
+Tabel TER, PPh 21 bukan pegawai, dan aturan UMKM dicocokkan ke teks resmi di JDIH Kemenkeu.
 
 ## Disclaimer
 

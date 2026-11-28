@@ -1,6 +1,6 @@
 ---
 name: pajak-indonesia
-description: Hitung pajak Indonesia dengan kalkulator deterministik - PPh 21 (TER bulanan PP 58/2023, hitung ulang Desember, harian, bukan pegawai/freelancer), PPN 12% dengan DPP 11/12, PPh final UMKM 0,5% (PP 55/2022), dan PPh 23. Pakai saat user minta hitung/cek pajak gaji, potongan PPh 21, PPN faktur, pajak UMKM, atau PPh 23 jasa/sewa di Indonesia.
+description: Hitung pajak Indonesia dengan kalkulator deterministik - PPh 21 (TER bulanan PP 58/2023, hitung ulang Desember, harian, bukan pegawai/freelancer), PPN 12% dengan DPP 11/12, PPh final UMKM 0,5% (PP 55/2022 jo. PP 20/2026), dan PPh 23. Pakai saat user minta hitung/cek pajak gaji, potongan PPh 21, PPN faktur, pajak UMKM, atau PPh 23 jasa/sewa di Indonesia.
 ---
 
 # Pajak Indonesia
@@ -85,7 +85,13 @@ total. Jelaskan selisihnya.
 ### PPh final UMKM 0,5%
 
 Tanya: omzet bulan ini, omzet Januari s.d. bulan lalu, omzet setahun tahun lalu, jenis WP
-(`orang_pribadi`, `cv`, `firma`, `koperasi`, `bumdes`, `pt_perorangan` (PT 1 orang), `pt`), tahun mulai terdaftar, dan tahun pajak.
+(`orang_pribadi`, `cv`, `firma`, `koperasi`, `bumdes`, `pt_perorangan` (PT 1 orang), `pt`), tahun mulai terdaftar, tahun pajak,
+dan **apakah omzetnya dari jasa pekerjaan bebas** (dokter, konsultan, pengacara, kreator konten/influencer, agen, dll.;
+tambahkan `--pekerjaan-bebas`). Aturan PP 20/2026 (berlaku 22 April 2026):
+- Orang pribadi & PT perorangan: 0,5% tanpa batas waktu. Koperasi: 4 tahun (koperasi lama s.d. 2029).
+- CV, firma, PT biasa, BUMDes: tidak lagi termasuk; yang sudah memakai hanya lanjut sampai jangka waktu lamanya habis.
+- Penghasilan jasa pekerjaan bebas tidak boleh pakai 0,5%.
+- Omzet tahun lalu > Rp4,8 M: tidak boleh 0,5% lagi untuk seterusnya.
 
 ```bash
 python calc.py umkm --omzet 80000000 --omzet-sebelumnya 450000000 --omzet-tahun-lalu 900000000 \

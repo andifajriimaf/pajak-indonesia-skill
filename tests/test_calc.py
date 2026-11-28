@@ -90,10 +90,23 @@ class UMKM(unittest.TestCase):
         self.assertFalse(r["rincian"]["berhak_tarif_final"])
         self.assertEqual(r["pph_final_terutang"], 0)
 
-    def test_period_expired_op_warns_only(self):
-        r = calc.umkm(600_000_000, 0, tahun_terdaftar=2018, tahun=2026)
+    def test_op_no_time_limit(self):
+        r = calc.umkm(600_000_000, 0, tahun_terdaftar=2018, tahun=2026, omzet_tahun_lalu=1_000_000_000)
         self.assertTrue(r["rincian"]["berhak_tarif_final"])
-        self.assertTrue(any("perpanjangan" in n for n in r["catatan"]))
+        self.assertEqual(r["pph_final_terutang"], 500_000)
+
+    def test_pekerjaan_bebas_not_eligible(self):
+        r = calc.umkm(50_000_000, 600_000_000, pekerjaan_bebas=True)
+        self.assertFalse(r["rincian"]["berhak_tarif_final"])
+        self.assertEqual(r["pph_final_terutang"], 0)
+
+    def test_new_cv_not_eligible(self):
+        self.assertFalse(calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2026, tahun=2026)["rincian"]["berhak_tarif_final"])
+        self.assertTrue(calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2024, tahun=2026)["rincian"]["berhak_tarif_final"])
+
+    def test_old_cooperative_extended_to_2029(self):
+        self.assertTrue(calc.umkm(10_000_000, jenis="koperasi", tahun_terdaftar=2021, tahun=2029)["rincian"]["berhak_tarif_final"])
+        self.assertFalse(calc.umkm(10_000_000, jenis="koperasi", tahun_terdaftar=2021, tahun=2030)["rincian"]["berhak_tarif_final"])
 
     def test_last_year_over_limit_not_eligible(self):
         r = calc.umkm(100_000_000, 0, jenis="pt", omzet_tahun_lalu=5_000_000_000)

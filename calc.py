@@ -228,27 +228,47 @@ def ppn(harga, termasuk_ppn=False, mewah=False):
 # ───────────────────────── PPh final UMKM ─────────────────────────
 
 def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None, tahun=None,
-         omzet_tahun_lalu=None):
+         omzet_tahun_lalu=None, pekerjaan_bebas=False):
     r = load("umkm.json")
+    jw = {k: v for k, v in r["jangka_waktu_tahun"].items() if not k.startswith("_")}
     notes, berhak = [], True
-    if jenis not in r["jangka_waktu_tahun"]:
-        raise SystemExit(f"Jenis WP tidak dikenal: {jenis}. Pilih: {', '.join(r['jangka_waktu_tahun'])}")
+    if jenis not in jw:
+        raise SystemExit(f"Jenis WP tidak dikenal: {jenis}. Pilih: {', '.join(jw)}")
     total = omzet_sebelumnya + omzet
-    if omzet_tahun_lalu is not None and omzet_tahun_lalu > r["batas_omzet_setahun"]:
+
+    def tolak(msg):
+        nonlocal berhak
         berhak = False
-        notes.append(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: "
-                     "tahun ini tidak boleh pakai PPh final 0,5%. Pakai tarif umum (pembukuan/NPPN).")
+        notes.append(msg)
+
+    if pekerjaan_bebas:
+        tolak("Penghasilan dari jasa pekerjaan bebas (dokter, konsultan, pengacara, kreator konten/influencer, "
+              "agen, dll.) tidak termasuk PPh final UMKM (PP 20/2026 Pasal 56 ayat 3-4). Pakai tarif Pasal 17 "
+              "(pembukuan/NPPN).")
+    if omzet_tahun_lalu is not None and omzet_tahun_lalu > r["batas_omzet_setahun"]:
+        seterusnya = (" dan tahun-tahun berikutnya (Pasal 57 ayat 4)"
+                      if jenis in ("orang_pribadi", "pt_perorangan") else "")
+        tolak(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: tidak boleh "
+              f"pakai PPh final 0,5% lagi untuk tahun ini{seterusnya}. Pakai tarif umum (pembukuan/NPPN).")
+    if jenis in ("orang_pribadi", "pt_perorangan"):
+        notes.append("Orang pribadi & PT perorangan: tarif 0,5% tanpa batas waktu (Pasal 59 dihapus PP 20/2026). "
+                     "Omzet dihitung gabungan dengan semua PT perorangan milik orang yang sama (dan suami-istri).")
     if tahun_terdaftar and tahun:
-        batas = r["jangka_waktu_tahun"][jenis]
-        akhir = max(tahun_terdaftar, 2018) + batas - 1
-        if tahun > akhir:
-            if jenis == "orang_pribadi":
-                notes.append(f"Jangka waktu {batas} tahun untuk orang pribadi habis di tahun {akhir}. "
-                             "Cek aturan perpanjangan terbaru sebelum tetap pakai tarif 0,5%.")
-            else:
-                berhak = False
-                notes.append(f"Jangka waktu {batas} tahun untuk {jenis} habis di tahun {akhir}: "
-                             "tidak boleh pakai PPh final 0,5%. Pakai tarif PPh badan (Pasal 17/31E).")
+        batas = jw[jenis]
+        if jenis in r["hanya_transisi"] and tahun_terdaftar >= r["tahun_pp_baru"]:
+            tolak(f"{jenis} tidak lagi termasuk WP PPh final UMKM sejak PP 20/2026 (22 April 2026); hanya yang "
+                  "sudah memakai sebelumnya boleh lanjut sampai jangka waktunya habis. Kalau terdaftar sebelum "
+                  "22 April 2026, cek manual.")
+        elif batas:
+            akhir = max(tahun_terdaftar, 2018) + batas - 1
+            if jenis == "koperasi" and tahun_terdaftar < r["tahun_pp_baru"] and 2024 <= akhir <= r["koperasi_lama_sampai"]:
+                akhir = r["koperasi_lama_sampai"]
+            if tahun > akhir:
+                tolak(f"Jangka waktu {jenis} habis di tahun {akhir}: tidak boleh pakai PPh final 0,5%. "
+                      "Pakai tarif PPh badan (Pasal 17/31E).")
+    elif jenis in r["hanya_transisi"]:
+        notes.append(f"{jenis}: sejak PP 20/2026 hanya boleh lanjut sampai jangka waktu lamanya habis "
+                     f"({jw[jenis]} tahun). Isi --tahun-terdaftar dan --tahun untuk cek.")
     if berhak and total > r["batas_omzet_setahun"]:
         notes.append(f"Omzet kumulatif {rp(total)} melewati {rp(r['batas_omzet_setahun'])}: "
                      "tahun ini tetap 0,5% sampai Desember, tahun pajak berikutnya tidak boleh lagi.")
@@ -260,7 +280,8 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
     return {
         "jenis": "PPh final UMKM 0,5% (bulan ini)",
         "input": {"omzet_bulan_ini": omzet, "omzet_kumulatif_sebelumnya": omzet_sebelumnya, "jenis_wp": jenis,
-                  "tahun_terdaftar": tahun_terdaftar, "tahun_pajak": tahun, "omzet_tahun_lalu": omzet_tahun_lalu},
+                  "tahun_terdaftar": tahun_terdaftar, "tahun_pajak": tahun, "omzet_tahun_lalu": omzet_tahun_lalu,
+                  "pekerjaan_bebas": pekerjaan_bebas},
         "rincian": {
             "berhak_tarif_final": berhak,
             "omzet_tidak_kena_pajak": bebas,
@@ -270,7 +291,7 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
         },
         "pph_final_terutang": tax,
         "dasar_hukum": r["dasar_hukum"],
-        "catatan": notes + [r["status"]],
+        "catatan": notes,
     }
 
 
@@ -362,6 +383,7 @@ def main(argv=None):
     p.add_argument("--tahun-terdaftar", type=int)
     p.add_argument("--tahun", type=int)
     p.add_argument("--omzet-tahun-lalu", type=float)
+    p.add_argument("--pekerjaan-bebas", action="store_true", help="omzet dari jasa pekerjaan bebas (PP 20/2026)")
     p = add("pph23", "PPh 23")
     p.add_argument("--bruto", type=float, required=True)
     p.add_argument("--jenis", default="jasa")
@@ -383,7 +405,8 @@ def main(argv=None):
     elif a.cmd == "ppn":
         res = ppn(a.harga, a.termasuk_ppn, a.mewah)
     elif a.cmd == "umkm":
-        res = umkm(a.omzet, a.omzet_sebelumnya, a.jenis, a.tahun_terdaftar, a.tahun, a.omzet_tahun_lalu)
+        res = umkm(a.omzet, a.omzet_sebelumnya, a.jenis, a.tahun_terdaftar, a.tahun, a.omzet_tahun_lalu,
+                   a.pekerjaan_bebas)
     else:
         res = pph23(a.bruto, a.jenis, n)
     if a.json:

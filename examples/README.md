@@ -82,7 +82,7 @@ Rincian:
 HASIL pph21_terutang: Rp250.000
 Dasar hukum: PMK 168/2023
 * DPP = 50% x bruto per pembayaran, lalu dikali tarif Pasal 17 (tidak dikumulatifkan).
-* CEK: PMK 168/2023 menghitung per pembayaran tanpa kumulatif; pastikan ke teks resmi.
+* Terverifikasi PMK 168/2023 Lampiran IV: tarif Pasal 17 x 50% bruto per masa pajak/saat terutang, tanpa kumulatif.
 Bantuan hitung, bukan nasihat pajak resmi. Tarif terakhir dicek: 2026-11-28 (lihat folder rates/).
 ```
 
@@ -158,6 +158,7 @@ PPh final UMKM 0,5% (bulan ini)
   tahun_terdaftar: 2021
   tahun_pajak: 2026
   omzet_tahun_lalu: 900000000
+  pekerjaan_bebas: False
 Rincian:
   berhak_tarif_final: True
   omzet_tidak_kena_pajak: Rp500.000.000
@@ -165,8 +166,8 @@ Rincian:
   tarif: 0,5%
   tenggat_setor: tanggal 15 bulan berikutnya
 HASIL pph_final_terutang: Rp150.000
-Dasar hukum: PP 23/2018 sebagaimana diubah PP 55/2022
-* CEK: pemerintah pernah mengumumkan perpanjangan tarif 0,5% untuk orang pribadi yang jangka waktunya habis. Pastikan aturan terbaru sebelum memakai batas jangka waktu.
+Dasar hukum: PP 55/2022 sebagaimana diubah PP 20/2026 (berlaku 22 April 2026)
+* Orang pribadi & PT perorangan: tarif 0,5% tanpa batas waktu (Pasal 59 dihapus PP 20/2026). Omzet dihitung gabungan dengan semua PT perorangan milik orang yang sama (dan suami-istri).
 Bantuan hitung, bukan nasihat pajak resmi. Tarif terakhir dicek: 2026-11-28 (lihat folder rates/).
 ```
 
@@ -186,6 +187,7 @@ PPh final UMKM 0,5% (bulan ini)
   tahun_terdaftar: 2024
   tahun_pajak: 2026
   omzet_tahun_lalu: 5000000000
+  pekerjaan_bebas: False
 Rincian:
   berhak_tarif_final: False
   omzet_tidak_kena_pajak: Rp0
@@ -193,9 +195,8 @@ Rincian:
   tarif: 0,5%
   tenggat_setor: tanggal 15 bulan berikutnya
 HASIL: TIDAK BERHAK PPh final 0,5% - hitung dengan tarif umum (lihat catatan).
-Dasar hukum: PP 23/2018 sebagaimana diubah PP 55/2022
-* Omzet tahun lalu Rp5.000.000.000 melewati Rp4.800.000.000: tahun ini tidak boleh pakai PPh final 0,5%. Pakai tarif umum (pembukuan/NPPN).
-* CEK: pemerintah pernah mengumumkan perpanjangan tarif 0,5% untuk orang pribadi yang jangka waktunya habis. Pastikan aturan terbaru sebelum memakai batas jangka waktu.
+Dasar hukum: PP 55/2022 sebagaimana diubah PP 20/2026 (berlaku 22 April 2026)
+* Omzet tahun lalu Rp5.000.000.000 melewati Rp4.800.000.000: tidak boleh pakai PPh final 0,5% lagi untuk tahun ini. Pakai tarif umum (pembukuan/NPPN).
 Bantuan hitung, bukan nasihat pajak resmi. Tarif terakhir dicek: 2026-11-28 (lihat folder rates/).
 ```
 

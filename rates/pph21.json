@@ -10,6 +10,7 @@
   },
   "kategori_ter": {
     "dasar_hukum": "PP 58/2023 Pasal 4, PMK 168/2023",
+    "status": "Batas lapisan TER A/B/C dicocokkan ke Lampiran PP 58/2023 (JDIH Kemenkeu) 2026-11-28.",
     "berlaku_sejak": "2024-01-01",
     "A": ["TK/0", "TK/1", "K/0"],
     "B": ["TK/2", "TK/3", "K/1", "K/2"],
@@ -43,7 +44,7 @@
   "bukan_pegawai": {
     "dasar_hukum": "PMK 168/2023",
     "dpp_persen": 0.5,
-    "status": "CEK: PMK 168/2023 menghitung per pembayaran tanpa kumulatif; pastikan ke teks resmi."
+    "status": "Terverifikasi PMK 168/2023 Lampiran IV: tarif Pasal 17 x 50% bruto per masa pajak/saat terutang, tanpa kumulatif."
   },
   "tanpa_npwp": {
     "dasar_hukum": "UU PPh Pasal 21 ayat (5a)",
