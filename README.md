@@ -39,6 +39,8 @@ python calc.py umkm --omzet 80000000 --omzet-sebelumnya 450000000
 python calc.py --json pph23 --bruto 5000000 --jenis jasa
 ```
 
+Contoh lengkap (pertanyaan, perintah, dan hasil) ada di [examples/README.md](examples/README.md). Jalankan semuanya dengan `bash examples/demo.sh`.
+
 ## File
 
 | File | Isi |
@@ -46,6 +48,7 @@ python calc.py --json pph23 --bruto 5000000 --jenis jasa
 | `SKILL.md` | Instruksi untuk agent |
 | `calc.py` | Kalkulator (stdlib saja) |
 | `rates/` | Tarif + dasar hukum + tanggal cek |
+| `examples/` | Contoh kasus + `demo.sh` |
 | `tests/` | Unit test (`python -m unittest discover -s tests`) |
 
 ## Sumber tarif
