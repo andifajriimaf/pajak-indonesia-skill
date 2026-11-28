@@ -238,9 +238,6 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
         berhak = False
         notes.append(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: "
                      "tahun ini tidak boleh pakai PPh final 0,5%. Pakai tarif umum (pembukuan/NPPN).")
-    if total > r["batas_omzet_setahun"]:
-        notes.append(f"Omzet kumulatif {rp(total)} melewati {rp(r['batas_omzet_setahun'])}: "
-                     "tahun ini tetap 0,5% sampai Desember, tahun pajak berikutnya tidak boleh lagi.")
     if tahun_terdaftar and tahun:
         batas = r["jangka_waktu_tahun"][jenis]
         akhir = max(tahun_terdaftar, 2018) + batas - 1
@@ -252,6 +249,9 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
                 berhak = False
                 notes.append(f"Jangka waktu {batas} tahun untuk {jenis} habis di tahun {akhir}: "
                              "tidak boleh pakai PPh final 0,5%. Pakai tarif PPh badan (Pasal 17/31E).")
+    if berhak and total > r["batas_omzet_setahun"]:
+        notes.append(f"Omzet kumulatif {rp(total)} melewati {rp(r['batas_omzet_setahun'])}: "
+                     "tahun ini tetap 0,5% sampai Desember, tahun pajak berikutnya tidak boleh lagi.")
     if omzet_tahun_lalu is None:
         notes.append("Omzet tahun lalu belum diisi (--omzet-tahun-lalu); kelayakan belum dicek penuh.")
     bebas = r["omzet_tidak_kena_pajak_op"] if jenis == "orang_pribadi" else 0

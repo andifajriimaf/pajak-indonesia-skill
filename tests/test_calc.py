@@ -98,6 +98,8 @@ class UMKM(unittest.TestCase):
     def test_last_year_over_limit_not_eligible(self):
         r = calc.umkm(100_000_000, 0, jenis="pt", omzet_tahun_lalu=5_000_000_000)
         self.assertFalse(r["rincian"]["berhak_tarif_final"])
+        r = calc.umkm(100_000_000, 5_000_000_000, jenis="pt", omzet_tahun_lalu=5_000_000_000)
+        self.assertFalse(any("tetap 0,5%" in n for n in r["catatan"]))
 
 
 class PPh23(unittest.TestCase):
