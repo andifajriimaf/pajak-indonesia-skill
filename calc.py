@@ -389,7 +389,7 @@ def main(argv=None):
     p.add_argument("--harga", type=float, required=True)
     p.add_argument("--termasuk-ppn", action="store_true")
     p.add_argument("--mewah", action="store_true", help="barang mewah objek PPnBM")
-    p = add("umkm", "PPh final UMKM 0,5%")
+    p = add("umkm", "PPh final UMKM 0,5%%")
     p.add_argument("--omzet", type=float, required=True, help="omzet bulan ini")
     p.add_argument("--omzet-sebelumnya", type=float, default=0, help="omzet Januari s.d. bulan lalu")
     p.add_argument("--jenis", default="orang_pribadi")

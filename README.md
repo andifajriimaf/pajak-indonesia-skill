@@ -19,11 +19,9 @@ SME final tax 0.5%, and PPh 23. Deterministic Python, no dependencies, no networ
 
 ## Instalasi
 
-Salin folder ini ke folder skill agent kamu, misalnya:
-
-```bash
-git clone https://github.com/andifajriimaf/pajak-indonesia-skill ~/.claude/skills/pajak-indonesia
-```
+Ekstrak ZIP, lalu pindahkan folder `pajak-indonesia/` ke folder skill agent kamu
+(misalnya `~/.claude/skills/pajak-indonesia/`). Langkah lengkap per agent ada di
+[PANDUAN-PEMBELI.md](PANDUAN-PEMBELI.md).
 
 Butuh Python 3.8+. Tidak ada dependensi lain.
 
@@ -45,6 +43,7 @@ Contoh lengkap (pertanyaan, perintah, dan hasil) ada di [examples/README.md](exa
 
 | File | Isi |
 |---|---|
+| `PANDUAN-PEMBELI.md` | Cara instal & coba untuk pembeli |
 | `SKILL.md` | Instruksi untuk agent |
 | `calc.py` | Kalkulator (stdlib saja) |
 | `rates/` | Tarif + dasar hukum + tanggal cek |
@@ -64,4 +63,4 @@ atau konsultan pajak.
 
 ## Lisensi
 
-MIT
+Lisensi pembeli (pemakaian pribadi/satu bisnis, tidak boleh disebar atau dijual ulang). Lihat [LICENSE](LICENSE).
