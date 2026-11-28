@@ -1,0 +1,18 @@
+{
+  "terakhir_dicek": "2026-11-28",
+  "dasar_hukum": "UU PPh Pasal 23 sebagaimana diubah UU 36/2008 dan UU 7/2021 (HPP); PMK 141/PMK.03/2015",
+  "tarif": {
+    "jasa": 0.02,
+    "sewa": 0.02,
+    "dividen": 0.15,
+    "bunga": 0.15,
+    "royalti": 0.15,
+    "hadiah": 0.15
+  },
+  "tanpa_npwp_kali": 2.0,
+  "dpp": "penghasilan bruto, tidak termasuk PPN",
+  "bukan_pph23": {
+    "sewa tanah/bangunan": "PPh final Pasal 4 ayat (2) 10%",
+    "jasa konstruksi": "PPh final Pasal 4 ayat (2), tarif sesuai PP 9/2022"
+  }
+}

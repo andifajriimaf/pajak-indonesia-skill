@@ -1,0 +1,53 @@
+{
+  "_catatan": "Semua nominal dalam rupiah. Periksa ulang ke peraturan resmi sebelum dipakai untuk tahun pajak baru.",
+  "terakhir_dicek": "2026-11-28",
+  "ptkp": {
+    "dasar_hukum": "PMK 101/PMK.010/2016 (UU PPh Pasal 7)",
+    "wp_sendiri": 54000000,
+    "kawin": 4500000,
+    "per_tanggungan": 4500000,
+    "maks_tanggungan": 3
+  },
+  "kategori_ter": {
+    "dasar_hukum": "PP 58/2023 Pasal 4, PMK 168/2023",
+    "berlaku_sejak": "2024-01-01",
+    "A": ["TK/0", "TK/1", "K/0"],
+    "B": ["TK/2", "TK/3", "K/1", "K/2"],
+    "C": ["K/3"],
+    "tabel": "ter_bulanan.csv"
+  },
+  "ter_harian": {
+    "dasar_hukum": "PP 58/2023, PMK 168/2023",
+    "batas_nol": 450000,
+    "batas_setengah_persen": 2500000,
+    "tarif_tengah": 0.005,
+    "di_atas_batas": "tarif Pasal 17 x 50% x penghasilan bruto"
+  },
+  "biaya_jabatan": {
+    "dasar_hukum": "PMK 168/2023 (sebelumnya PMK 250/PMK.03/2008)",
+    "persen": 0.05,
+    "maks_sebulan": 500000,
+    "maks_setahun": 6000000
+  },
+  "pasal17": {
+    "dasar_hukum": "UU PPh Pasal 17 ayat (1) huruf a sebagaimana diubah UU 7/2021 (HPP)",
+    "berlaku_sejak": "2022-01-01",
+    "lapisan": [
+      [60000000, 0.05],
+      [250000000, 0.15],
+      [500000000, 0.25],
+      [5000000000, 0.30],
+      [null, 0.35]
+    ]
+  },
+  "bukan_pegawai": {
+    "dasar_hukum": "PMK 168/2023",
+    "dpp_persen": 0.5,
+    "status": "CEK: perlakuan kumulatif untuk penghasilan berkesinambungan"
+  },
+  "tanpa_npwp": {
+    "dasar_hukum": "UU PPh Pasal 21 ayat (5a)",
+    "tambahan": 0.20,
+    "catatan": "NIK yang sudah dipadankan diperlakukan sebagai NPWP (UU HPP)."
+  }
+}

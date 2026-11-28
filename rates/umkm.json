@@ -1,0 +1,17 @@
+{
+  "terakhir_dicek": "2026-11-28",
+  "dasar_hukum": "PP 23/2018 sebagaimana diubah PP 55/2022",
+  "tarif": 0.005,
+  "batas_omzet_setahun": 4800000000,
+  "omzet_tidak_kena_pajak_op": 500000000,
+  "jangka_waktu_tahun": {
+    "orang_pribadi": 7,
+    "cv": 4,
+    "firma": 4,
+    "koperasi": 4,
+    "bumdes": 4,
+    "pt": 3
+  },
+  "tenggat_setor": "tanggal 15 bulan berikutnya",
+  "status": "CEK: pemerintah pernah mengumumkan perpanjangan tarif 0,5% untuk orang pribadi yang jangka waktunya habis. Pastikan aturan terbaru sebelum memakai batas jangka waktu."
+}
