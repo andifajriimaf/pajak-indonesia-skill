@@ -391,7 +391,8 @@ def main(argv=None):
     p.add_argument("--jenis", default="orang_pribadi")
     p.add_argument("--tahun-terdaftar", type=int)
     p.add_argument("--tahun", type=int)
-    p.add_argument("--omzet-tahun-lalu", type=float)
+    p.add_argument("--omzet-tahun-lalu", type=float,
+                   help="omzet setahun tahun lalu; OP/PT perorangan: gabungan pemilik + semua PT perorangan (+ suami-istri)")
     p.add_argument("--pekerjaan-bebas", action="store_true", help="omzet dari jasa pekerjaan bebas (PP 20/2026)")
     p = add("pph23", "PPh 23")
     p.add_argument("--bruto", type=float, required=True)
