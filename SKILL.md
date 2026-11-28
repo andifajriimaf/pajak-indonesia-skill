@@ -44,21 +44,23 @@ Kalau bulannya Desember atau bulan terakhir kerja, pakai perintah berikut.
 
 ### PPh 21 masa pajak terakhir (Desember / keluar kerja)
 
-Tanya: total bruto Januari-Desember, status PTKP per 1 Januari, iuran pensiun/JHT/JP yang dibayar
+Tanya: total bruto Januari-Desember, status PTKP per 1 Januari, punya NPWP/NIK terpadan, iuran pensiun/JHT/JP yang dibayar
 pegawai setahun, zakat lewat pemberi kerja, total PPh 21 yang sudah dipotong Januari-November,
 jumlah bulan bekerja.
 
 ```bash
 python calc.py pph21-tahunan --bruto-setahun 150000000 --status TK/0 \
-  --iuran-pensiun 2400000 --dipotong 9000000 [--zakat 0] [--bulan-kerja 12]
+  --iuran-pensiun 2400000 --dipotong 9000000 [--zakat 0] [--bulan-kerja 12] [--tanpa-npwp]
 ```
 
 Hasil negatif = kelebihan potong yang dikembalikan ke pegawai.
 
 ### PPh 21 pegawai tidak tetap (harian)
 
+Tanya: upah sehari dan punya NPWP/NIK terpadan atau tidak.
+
 ```bash
-python calc.py pph21-harian --bruto-harian 600000
+python calc.py pph21-harian --bruto-harian 600000 [--tanpa-npwp]
 ```
 
 ### PPh 21 bukan pegawai (freelancer, tenaga ahli)
