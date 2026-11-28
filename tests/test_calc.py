@@ -101,7 +101,10 @@ class UMKM(unittest.TestCase):
         self.assertEqual(r["pph_final_terutang"], 0)
 
     def test_new_cv_not_eligible(self):
-        self.assertFalse(calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2026, tahun=2026)["rincian"]["berhak_tarif_final"])
+        self.assertFalse(calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2027, tahun=2027)["rincian"]["berhak_tarif_final"])
+        r = calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2026, tahun=2026)
+        self.assertTrue(r["rincian"]["berhak_tarif_final"])
+        self.assertTrue(any("22 April 2026" in n for n in r["catatan"]))
         self.assertTrue(calc.umkm(10_000_000, jenis="cv", tahun_terdaftar=2024, tahun=2026)["rincian"]["berhak_tarif_final"])
 
     def test_old_cooperative_extended_to_2029(self):

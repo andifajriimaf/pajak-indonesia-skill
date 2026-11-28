@@ -255,11 +255,13 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
                      "Omzet dihitung gabungan dengan semua PT perorangan milik orang yang sama (dan suami-istri).")
     if tahun_terdaftar and tahun:
         batas = jw[jenis]
-        if jenis in r["hanya_transisi"] and tahun_terdaftar >= r["tahun_pp_baru"]:
+        if jenis in r["hanya_transisi"] and tahun_terdaftar > r["tahun_pp_baru"]:
             tolak(f"{jenis} tidak lagi termasuk WP PPh final UMKM sejak PP 20/2026 (22 April 2026); hanya yang "
-                  "sudah memakai sebelumnya boleh lanjut sampai jangka waktunya habis. Kalau terdaftar sebelum "
-                  "22 April 2026, cek manual.")
+                  "sudah memakai sebelumnya boleh lanjut sampai jangka waktunya habis.")
         elif batas:
+            if jenis in r["hanya_transisi"] and tahun_terdaftar == r["tahun_pp_baru"]:
+                notes.append(f"{jenis} terdaftar 2026: hanya berhak kalau terdaftar dan sudah memakai PPh final "
+                             "sebelum 22 April 2026 (PP 20/2026). Kalau sesudahnya, tidak berhak.")
             akhir = max(tahun_terdaftar, 2018) + batas - 1
             if jenis == "koperasi" and tahun_terdaftar < r["tahun_pp_baru"] and 2024 <= akhir <= r["koperasi_lama_sampai"]:
                 akhir = r["koperasi_lama_sampai"]
