@@ -1,0 +1,32 @@
+{
+  "terakhir_dicek": "2026-11-28",
+  "dasar_hukum": "PP 55/2022 sebagaimana diubah PP 20/2026 (berlaku 22 April 2026)",
+  "sumber": "https://jdih.kemenkeu.go.id/dok/pp-20-tahun-2026",
+  "tarif": 0.005,
+  "batas_omzet_setahun": 4800000000,
+  "omzet_tidak_kena_pajak_op": 500000000,
+  "tahun_pp_baru": 2026,
+  "jangka_waktu_tahun": {
+    "_catatan": "null = tanpa batas waktu (Pasal 59 dihapus PP 20/2026). Koperasi: 4 tahun sejak terdaftar; koperasi lama yang habis 2024-2029 diperpanjang s.d. 2029. CV/firma/PT/BUMDes: tidak lagi termasuk; yang sudah memakai boleh lanjut sampai jangka waktu lamanya habis (Pasal II huruf e).",
+    "orang_pribadi": null,
+    "pt_perorangan": null,
+    "koperasi": 4,
+    "cv": 4,
+    "firma": 4,
+    "bumdes": 4,
+    "pt": 3
+  },
+  "hanya_transisi": [
+    "cv",
+    "firma",
+    "bumdes",
+    "pt"
+  ],
+  "koperasi_lama_sampai": 2029,
+  "tenggat_setor": "tanggal 15 bulan berikutnya",
+  "jangka_waktu_lama": {
+    "_catatan": "PP 55/2022 Pasal 59 (sebelum PP 20/2026), dipakai untuk tahun pajak < 2026. Orang pribadi yang habis 2024 boleh 2025-2026 (Pasal II huruf a).",
+    "orang_pribadi": 7,
+    "pt_perorangan": 4
+  }
+}

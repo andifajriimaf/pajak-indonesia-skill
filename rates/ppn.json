@@ -1,0 +1,9 @@
+{
+  "terakhir_dicek": "2026-11-28",
+  "dasar_hukum": "UU PPN Pasal 7 sebagaimana diubah UU 7/2021 (HPP); PMK 131/2024",
+  "tarif": 0.12,
+  "berlaku_sejak": "2025-01-01",
+  "dpp_nilai_lain_non_mewah": [11, 12],
+  "catatan": "Barang/jasa non-mewah: DPP = 11/12 x harga jual/penggantian, sehingga PPN efektif 11%. Barang mewah (objek PPnBM): DPP = harga jual, PPN 12%.",
+  "batas_pengusaha_kecil": 4800000000
+}
