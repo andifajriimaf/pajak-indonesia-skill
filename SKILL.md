@@ -95,7 +95,14 @@ python calc.py umkm --omzet 80000000 --omzet-sebelumnya 450000000 \
 
 ### PPh 23
 
-Tanya: bruto (tanpa PPN), jenis (`jasa`, `sewa`, `dividen`, `bunga`, `royalti`, `hadiah`), NPWP.
+Tanya: bruto (tanpa PPN), jenis (`jasa`, `sewa`, `dividen`, `bunga`, `royalti`, `hadiah`), NPWP,
+dan **siapa penerimanya** (badan dalam negeri / orang pribadi dalam negeri / luar negeri).
+
+Jangan pakai `pph23` untuk:
+- dividen ke orang pribadi dalam negeri (PPh final 10% Pasal 4 ayat 2, atau dikecualikan kalau
+  diinvestasikan kembali) dan dividen antarbadan dalam negeri (umumnya dikecualikan);
+- hadiah/penghargaan ke orang pribadi (PPh 21, atau PPh final 25% untuk hadiah undian);
+- penerima luar negeri (PPh 26).
 
 ```bash
 python calc.py pph23 --bruto 5000000 --jenis jasa [--tanpa-npwp]
