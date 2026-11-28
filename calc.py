@@ -250,7 +250,14 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
                       if jenis in ("orang_pribadi", "pt_perorangan") else "")
         tolak(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: tidak boleh "
               f"pakai PPh final 0,5% lagi untuk tahun ini{seterusnya}. Pakai tarif umum (pembukuan/NPPN).")
-    if jenis in ("orang_pribadi", "pt_perorangan"):
+    if jenis in ("orang_pribadi", "pt_perorangan") and tahun_terdaftar and tahun and tahun < r["tahun_pp_baru"]:
+        akhir = max(tahun_terdaftar, 2018) + r["jangka_waktu_lama"][jenis] - 1
+        if jenis == "orang_pribadi" and akhir == 2024:
+            akhir = r["tahun_pp_baru"]
+        if tahun > akhir:
+            tolak(f"Tahun pajak {tahun} masih pakai batas waktu lama PP 55/2022: jangka waktu {jenis} habis di "
+                  f"tahun {akhir}. Pakai tarif umum.")
+    elif jenis in ("orang_pribadi", "pt_perorangan"):
         notes.append("Orang pribadi & PT perorangan: tarif 0,5% tanpa batas waktu (Pasal 59 dihapus PP 20/2026). "
                      "Omzet dihitung gabungan dengan semua PT perorangan milik orang yang sama (dan suami-istri).")
     if tahun_terdaftar and tahun:

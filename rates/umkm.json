@@ -23,5 +23,10 @@
     "pt"
   ],
   "koperasi_lama_sampai": 2029,
-  "tenggat_setor": "tanggal 15 bulan berikutnya"
+  "tenggat_setor": "tanggal 15 bulan berikutnya",
+  "jangka_waktu_lama": {
+    "_catatan": "PP 55/2022 Pasal 59 (sebelum PP 20/2026), dipakai untuk tahun pajak < 2026. Orang pribadi yang habis 2024 boleh 2025-2026 (Pasal II huruf a).",
+    "orang_pribadi": 7,
+    "pt_perorangan": 4
+  }
 }

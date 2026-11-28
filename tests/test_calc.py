@@ -95,6 +95,10 @@ class UMKM(unittest.TestCase):
         self.assertTrue(r["rincian"]["berhak_tarif_final"])
         self.assertEqual(r["pph_final_terutang"], 500_000)
 
+    def test_historical_year_uses_old_limit(self):
+        self.assertFalse(calc.umkm(10_000_000, jenis="pt_perorangan", tahun_terdaftar=2021, tahun=2025)["rincian"]["berhak_tarif_final"])
+        self.assertTrue(calc.umkm(10_000_000, tahun_terdaftar=2018, tahun=2025)["rincian"]["berhak_tarif_final"])
+
     def test_pekerjaan_bebas_not_eligible(self):
         r = calc.umkm(50_000_000, 600_000_000, pekerjaan_bebas=True)
         self.assertFalse(r["rincian"]["berhak_tarif_final"])
