@@ -85,9 +85,19 @@ class UMKM(unittest.TestCase):
     def test_pt_no_exemption(self):
         self.assertEqual(calc.umkm(100_000_000, 0, jenis="pt")["pph_final_terutang"], 500_000)
 
-    def test_period_expired_warning(self):
+    def test_period_expired_pt_not_eligible(self):
         r = calc.umkm(10_000_000, 0, jenis="pt", tahun_terdaftar=2020, tahun=2026)
-        self.assertTrue(any("habis" in n for n in r["catatan"]))
+        self.assertFalse(r["rincian"]["berhak_tarif_final"])
+        self.assertEqual(r["pph_final_terutang"], 0)
+
+    def test_period_expired_op_warns_only(self):
+        r = calc.umkm(600_000_000, 0, tahun_terdaftar=2018, tahun=2026)
+        self.assertTrue(r["rincian"]["berhak_tarif_final"])
+        self.assertTrue(any("perpanjangan" in n for n in r["catatan"]))
+
+    def test_last_year_over_limit_not_eligible(self):
+        r = calc.umkm(100_000_000, 0, jenis="pt", omzet_tahun_lalu=5_000_000_000)
+        self.assertFalse(r["rincian"]["berhak_tarif_final"])
 
 
 class PPh23(unittest.TestCase):

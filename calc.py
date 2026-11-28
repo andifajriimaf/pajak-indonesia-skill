@@ -227,29 +227,42 @@ def ppn(harga, termasuk_ppn=False, mewah=False):
 
 # ───────────────────────── PPh final UMKM ─────────────────────────
 
-def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None, tahun=None):
+def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None, tahun=None,
+         omzet_tahun_lalu=None):
     r = load("umkm.json")
-    notes = []
+    notes, berhak = [], True
     if jenis not in r["jangka_waktu_tahun"]:
         raise SystemExit(f"Jenis WP tidak dikenal: {jenis}. Pilih: {', '.join(r['jangka_waktu_tahun'])}")
     total = omzet_sebelumnya + omzet
+    if omzet_tahun_lalu is not None and omzet_tahun_lalu > r["batas_omzet_setahun"]:
+        berhak = False
+        notes.append(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: "
+                     "tahun ini tidak boleh pakai PPh final 0,5%. Pakai tarif umum (pembukuan/NPPN).")
     if total > r["batas_omzet_setahun"]:
         notes.append(f"Omzet kumulatif {rp(total)} melewati {rp(r['batas_omzet_setahun'])}: "
-                     "tahun pajak berikutnya tidak boleh pakai PPh final 0,5%. Cek ke konsultan.")
+                     "tahun ini tetap 0,5% sampai Desember, tahun pajak berikutnya tidak boleh lagi.")
     if tahun_terdaftar and tahun:
         batas = r["jangka_waktu_tahun"][jenis]
         akhir = max(tahun_terdaftar, 2018) + batas - 1
         if tahun > akhir:
-            notes.append(f"Jangka waktu {batas} tahun untuk {jenis} habis di tahun {akhir}. "
-                         "Cek aturan perpanjangan terbaru sebelum tetap pakai tarif 0,5%.")
+            if jenis == "orang_pribadi":
+                notes.append(f"Jangka waktu {batas} tahun untuk orang pribadi habis di tahun {akhir}. "
+                             "Cek aturan perpanjangan terbaru sebelum tetap pakai tarif 0,5%.")
+            else:
+                berhak = False
+                notes.append(f"Jangka waktu {batas} tahun untuk {jenis} habis di tahun {akhir}: "
+                             "tidak boleh pakai PPh final 0,5%. Pakai tarif PPh badan (Pasal 17/31E).")
+    if omzet_tahun_lalu is None:
+        notes.append("Omzet tahun lalu belum diisi (--omzet-tahun-lalu); kelayakan belum dicek penuh.")
     bebas = r["omzet_tidak_kena_pajak_op"] if jenis == "orang_pribadi" else 0
     kena = max(0, total - bebas) - max(0, omzet_sebelumnya - bebas)
-    tax = math.floor(kena * r["tarif"])
+    tax = math.floor(kena * r["tarif"]) if berhak else 0
     return {
         "jenis": "PPh final UMKM 0,5% (bulan ini)",
         "input": {"omzet_bulan_ini": omzet, "omzet_kumulatif_sebelumnya": omzet_sebelumnya, "jenis_wp": jenis,
-                  "tahun_terdaftar": tahun_terdaftar, "tahun_pajak": tahun},
+                  "tahun_terdaftar": tahun_terdaftar, "tahun_pajak": tahun, "omzet_tahun_lalu": omzet_tahun_lalu},
         "rincian": {
+            "berhak_tarif_final": berhak,
             "omzet_tidak_kena_pajak": bebas,
             "omzet_kena_pajak_bulan_ini": kena,
             "tarif": pct(r["tarif"]),
@@ -296,7 +309,10 @@ def show(res):
         else:
             print(f"  {k}: {rp(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v}")
     key = next(k for k in res if k.endswith("_terutang"))
-    print(f"HASIL {key}: {rp(res[key])}")
+    if res["rincian"].get("berhak_tarif_final") is False:
+        print("HASIL: TIDAK BERHAK PPh final 0,5% - hitung dengan tarif umum (lihat catatan).")
+    else:
+        print(f"HASIL {key}: {rp(res[key])}")
     print(f"Dasar hukum: {res['dasar_hukum']}")
     for n in res["catatan"]:
         print(f"* {n}")
@@ -345,6 +361,7 @@ def main(argv=None):
     p.add_argument("--jenis", default="orang_pribadi")
     p.add_argument("--tahun-terdaftar", type=int)
     p.add_argument("--tahun", type=int)
+    p.add_argument("--omzet-tahun-lalu", type=float)
     p = add("pph23", "PPh 23")
     p.add_argument("--bruto", type=float, required=True)
     p.add_argument("--jenis", default="jasa")
@@ -366,7 +383,7 @@ def main(argv=None):
     elif a.cmd == "ppn":
         res = ppn(a.harga, a.termasuk_ppn, a.mewah)
     elif a.cmd == "umkm":
-        res = umkm(a.omzet, a.omzet_sebelumnya, a.jenis, a.tahun_terdaftar, a.tahun)
+        res = umkm(a.omzet, a.omzet_sebelumnya, a.jenis, a.tahun_terdaftar, a.tahun, a.omzet_tahun_lalu)
     else:
         res = pph23(a.bruto, a.jenis, n)
     if a.json:

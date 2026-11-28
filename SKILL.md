@@ -84,13 +84,15 @@ total. Jelaskan selisihnya.
 
 ### PPh final UMKM 0,5%
 
-Tanya: omzet bulan ini, omzet Januari s.d. bulan lalu, jenis WP (`orang_pribadi`, `cv`, `firma`,
-`koperasi`, `bumdes`, `pt`), tahun mulai terdaftar, dan tahun pajak.
+Tanya: omzet bulan ini, omzet Januari s.d. bulan lalu, omzet setahun tahun lalu, jenis WP
+(`orang_pribadi`, `cv`, `firma`, `koperasi`, `bumdes`, `pt`), tahun mulai terdaftar, dan tahun pajak.
 
 ```bash
-python calc.py umkm --omzet 80000000 --omzet-sebelumnya 450000000 \
+python calc.py umkm --omzet 80000000 --omzet-sebelumnya 450000000 --omzet-tahun-lalu 900000000 \
   --jenis orang_pribadi --tahun-terdaftar 2021 --tahun 2026
 ```
+
+Kalau hasilnya `TIDAK BERHAK`, jelaskan bahwa WP harus pakai tarif umum dan sarankan konsultan.
 
 ### PPh 23
 
