@@ -159,6 +159,7 @@ PPh final UMKM 0,5% (bulan ini)
   tahun_pajak: 2026
   omzet_tahun_lalu: 900000000
   pekerjaan_bebas: False
+  pernah_lewat_batas: False
 Rincian:
   berhak_tarif_final: True
   omzet_tidak_kena_pajak: Rp500.000.000
@@ -188,6 +189,7 @@ PPh final UMKM 0,5% (bulan ini)
   tahun_pajak: 2026
   omzet_tahun_lalu: 5000000000
   pekerjaan_bebas: False
+  pernah_lewat_batas: False
 Rincian:
   berhak_tarif_final: False
   omzet_tidak_kena_pajak: Rp0

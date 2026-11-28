@@ -228,7 +228,7 @@ def ppn(harga, termasuk_ppn=False, mewah=False):
 # ───────────────────────── PPh final UMKM ─────────────────────────
 
 def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None, tahun=None,
-         omzet_tahun_lalu=None, pekerjaan_bebas=False):
+         omzet_tahun_lalu=None, pekerjaan_bebas=False, pernah_lewat_batas=False):
     r = load("umkm.json")
     jw = {k: v for k, v in r["jangka_waktu_tahun"].items() if not k.startswith("_")}
     notes, berhak = [], True
@@ -250,6 +250,9 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
                       if jenis in ("orang_pribadi", "pt_perorangan") else "")
         tolak(f"Omzet tahun lalu {rp(omzet_tahun_lalu)} melewati {rp(r['batas_omzet_setahun'])}: tidak boleh "
               f"pakai PPh final 0,5% lagi untuk tahun ini{seterusnya}. Pakai tarif umum (pembukuan/NPPN).")
+    if pernah_lewat_batas and jenis in ("orang_pribadi", "pt_perorangan"):
+        tolak(f"Omzet pernah melewati {rp(r['batas_omzet_setahun'])} di tahun sebelumnya: sejak itu tidak boleh "
+              "pakai PPh final 0,5% lagi (PP 20/2026 Pasal 57 ayat 4). Pakai tarif umum.")
     if jenis in ("orang_pribadi", "pt_perorangan") and tahun_terdaftar and tahun and tahun < r["tahun_pp_baru"]:
         akhir = max(tahun_terdaftar, 2018) + r["jangka_waktu_lama"][jenis] - 1
         if jenis == "orang_pribadi" and akhir == 2024:
@@ -290,7 +293,8 @@ def umkm(omzet, omzet_sebelumnya=0, jenis="orang_pribadi", tahun_terdaftar=None,
         "jenis": "PPh final UMKM 0,5% (bulan ini)",
         "input": {"omzet_bulan_ini": omzet, "omzet_kumulatif_sebelumnya": omzet_sebelumnya, "jenis_wp": jenis,
                   "tahun_terdaftar": tahun_terdaftar, "tahun_pajak": tahun, "omzet_tahun_lalu": omzet_tahun_lalu,
-                  "pekerjaan_bebas": pekerjaan_bebas},
+                  "pekerjaan_bebas": pekerjaan_bebas,
+                  "pernah_lewat_batas": pernah_lewat_batas},
         "rincian": {
             "berhak_tarif_final": berhak,
             "omzet_tidak_kena_pajak": bebas,
@@ -393,6 +397,8 @@ def main(argv=None):
     p.add_argument("--tahun", type=int)
     p.add_argument("--omzet-tahun-lalu", type=float,
                    help="omzet setahun tahun lalu; OP/PT perorangan: gabungan pemilik + semua PT perorangan (+ suami-istri)")
+    p.add_argument("--pernah-lewat-batas", action="store_true",
+                   help="omzet gabungan pernah > Rp4,8 M di tahun pajak sebelumnya")
     p.add_argument("--pekerjaan-bebas", action="store_true", help="omzet dari jasa pekerjaan bebas (PP 20/2026)")
     p = add("pph23", "PPh 23")
     p.add_argument("--bruto", type=float, required=True)
@@ -416,7 +422,7 @@ def main(argv=None):
         res = ppn(a.harga, a.termasuk_ppn, a.mewah)
     elif a.cmd == "umkm":
         res = umkm(a.omzet, a.omzet_sebelumnya, a.jenis, a.tahun_terdaftar, a.tahun, a.omzet_tahun_lalu,
-                   a.pekerjaan_bebas)
+                   a.pekerjaan_bebas, a.pernah_lewat_batas)
     else:
         res = pph23(a.bruto, a.jenis, n)
     if a.json:

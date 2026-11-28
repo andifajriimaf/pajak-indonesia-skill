@@ -99,6 +99,10 @@ class UMKM(unittest.TestCase):
         self.assertFalse(calc.umkm(10_000_000, jenis="pt_perorangan", tahun_terdaftar=2021, tahun=2025)["rincian"]["berhak_tarif_final"])
         self.assertTrue(calc.umkm(10_000_000, tahun_terdaftar=2018, tahun=2025)["rincian"]["berhak_tarif_final"])
 
+    def test_past_breach_is_permanent(self):
+        r = calc.umkm(10_000_000, omzet_tahun_lalu=1_000_000_000, pernah_lewat_batas=True)
+        self.assertFalse(r["rincian"]["berhak_tarif_final"])
+
     def test_pekerjaan_bebas_not_eligible(self):
         r = calc.umkm(50_000_000, 600_000_000, pekerjaan_bebas=True)
         self.assertFalse(r["rincian"]["berhak_tarif_final"])
